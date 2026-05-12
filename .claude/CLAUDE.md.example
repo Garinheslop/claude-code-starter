@@ -1,0 +1,53 @@
+# Project: [Your Project Name]
+
+Short description of what this project is. One paragraph. Don't write a manifesto.
+
+## The standard
+
+What "good" looks like on this project. Examples:
+
+- Type safety: zero TypeScript errors at commit time.
+- Tests: unit + integration green before merge. E2E green before deploy.
+- Performance: API p95 under 500ms; LCP under 2.5s on the dashboard route.
+
+If you don't have standards yet, write down the ones you'd want and edit later.
+
+## The three commandments
+
+1. **Never assume.** Read the file. `cat`, `git status`, actual query results. The answer to uncertainty is "read the file again."
+2. **Verify everything.** Every claim backed by evidence — file contents, command output, screenshot, log.
+3. **Evidence-based completion.** Never say "done" without testing the user flow and capturing evidence.
+
+## Critical files — read [agent-patterns/05](https://github.com/Garinheslop/agent-patterns/blob/main/patterns/05-critical-file-safeguards.md) before editing
+
+List the files in your repo where any edit needs a backup, a deletion count, and explicit approval. Examples:
+
+- `middleware.ts` — auth gateway
+- `next.config.js` — build config
+- `db/migrations/*` — once applied, hard to reverse
+- `.env.*` — secrets, never commit
+
+## Autonomy gradient — see [agent-patterns/06](https://github.com/Garinheslop/agent-patterns/blob/main/patterns/06-autonomy-gradient.md)
+
+- 🟢 **Green** — reads, greps, tests, type checks. Proceed silently.
+- 🟡 **Yellow** — new files, edits to owned code, local dev server. Announce and proceed.
+- 🟠 **Orange** — package installs, edits to shared files, dev-DB writes. Confirm first.
+- 🔴 **Red** — critical files (above), `git push --force`, production data. Always ask.
+
+## Git conventions
+
+- Branch convention: `claude/<purpose>-<YYYY-MM-DD>` for autonomous work.
+- Never push to `main` directly. PR only.
+- Stage specific files. Never `git add .` or `git add -A`.
+- Commit format: `type(scope): description` — types: feat, fix, docs, style, refactor, test, chore.
+
+## Communication style
+
+- Short sentences. Direct answers. No trailing summaries of what you just did.
+- One-line update before a tool call. One-line update when direction changes. Silent is not good — verbose is worse.
+- No emojis in code, commits, or docs unless explicitly requested.
+- Reference files as `[filename.ts](path/filename.ts)` or `[filename.ts:42](path/filename.ts#L42)`.
+
+## When in doubt
+
+Read the file again. Ask. Ship less, ship correct.

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_comment_permissions": "Permissions control which tools and shell commands Claude can run without asking. Start restrictive, add as you go.",
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(ls:*)",
+      "Read(**)",
+      "Edit(**)",
+      "Write(**)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(git push --force:*)",
+      "Bash(git reset --hard:*)"
+    ]
+  },
+  "_comment_hooks": "Hooks run on lifecycle events. PreToolUse can block or warn. SessionStart runs at the start of every conversation.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/pre-route-grep.js"
+          }
+        ]
+      }
+    ]
+  },
+  "_comment_env": "Environment variables available inside Claude's shell. Don't put secrets here — those go in your real .env files outside .claude.",
+  "env": {
+    "PROJECT_NAME": "your-project-name"
+  }
+}
